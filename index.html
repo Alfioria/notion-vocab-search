@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body { font-family: sans-serif; padding: 10px; }
+input { width: 100%; padding: 10px; font-size: 16px; }
+.item { padding: 6px 0; border-bottom: 1px solid #eee; }
+</style>
+</head>
+<body>
+
+<input id="search" placeholder="Gõ từ vựng..." />
+<div id="list"></div>
+
+<script>
+let vocab = [];
+
+fetch("/api/search")
+  .then(res => res.json())
+  .then(data => {
+    vocab = data;
+    render(vocab);
+  });
+
+function render(data) {
+  list.innerHTML = data.map(v =>
+    `<div class="item"><b>${v.word}</b> – ${v.meaning}</div>`
+  ).join("");
+}
+
+search.addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  render(vocab.filter(v => v.word.toLowerCase().includes(q)));
+});
+</script>
+
+</body>
+</html>
